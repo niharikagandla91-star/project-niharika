@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Assistant</title>
+    <style>
+        .body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .chatbox {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e1f5fe;
+            border-radius: 5px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0277bd;
+        }
+
+        @media (max-width: 600px) {
+            input[type="text"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            button {
+                width: 100%;
+            }  
+        }
+        library, dining, schedule, facilities, administration {
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Smart Campus Assistant</h1>
+    <div class="chatbox">
+        <input type="text" id="userQuery" placeholder="Ask about schedules, library, dining..." />
+        <button onclick="getResponse()">Ask</button>
+
+        <div class="response" id="response"></div>
+    </div>
+
+    <script>
+        const data = {
+            "schedule": "Classes run from 9 AM to 5 PM, Monday to Friday. Saturday classes are from 10 AM to 2 PM.",
+            "library": "Library opens from 8 AM to 8 PM with access to 5000+ books. You can also borrow e-books online.",
+            "dining": "Cafeteria serves breakfast, lunch, and dinner. Open 8 AM to 10 PM. Dinner will not be served after 9 PM.students will not be allowed during classes",
+            "facilities": "Gym is open from 6 AM to 10 PM. Swimming pool is open from 7 AM to 9 PM. Sports complex is available from 8 AM to 8 PM.",
+            "administration": "Office hours are from 9 AM to 5 PM, Monday to Friday. Closed on weekends."  
+
+        };
+
+        function getResponse() {
+            const query = document.getElementById('userQuery').value.toLowerCase();
+            let responseText = "Sorry, no information found for that query.";
+
+            for (let key in data) {
+                if (query.includes(key)) {
+                    responseText = data[key];
+                    break;
+                }
+            }
+
+            document.getElementById('response').innerText = responseText;
+        }
+    </script>
+    
+</body>
+
+</html>
